@@ -14,10 +14,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://badie-gmati.dev/" />
+    <meta property="og:url" content="https://badiegmati.github.io/Portfolio/" />
     <meta property="og:title" content="Badie Gmati · Développeur Full-Stack & IA Embarquée" />
     <meta property="og:description" content="Développeur Logiciel Full-Stack & Développeur IA Embarquée — React, Next.js, Flutter,Spring Boot, Python, YOLOv8, Raspberry Pi. Licence Sciences Informatique mention Très Bien 17/20." />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://badiegmati.github.io/Portfolio/og-image.png" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Badie Gmati Portfolio" />
 
@@ -25,18 +25,34 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Badie Gmati · Développeur Full-Stack & IA Embarquée" />
     <meta name="twitter:description" content="Développeur Full-Stack & IA Embarquée — React, Spring Boot, Python, Flutter, YOLOv8, TensorFlow Lite, Raspberry Pi." />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="https://badiegmati.github.io/Portfolio/og-image.png" />
 
     <title>Badie Gmati · Développeur Full-Stack & IA Embarquée</title>
 
-    <link rel="stylesheet" href="/src/index.css" />
     <style>
       /* Prevent flash of unstyled content */
       body {
         background-color: #111827;
         color: white;
       }
+      html[data-theme="light"] body {
+        background-color: #f1f5f9;
+        color: #0f172a;
+      }
     </style>
+    <script>
+      /* Applique thème + langue AVANT le premier rendu (évite tout flash) */
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          var l = localStorage.getItem('portfolio-lang');
+          var r = document.documentElement;
+          if (t === 'light' || t === 'dark') { r.dataset.theme = t; r.style.colorScheme = t; }
+          else { r.dataset.theme = 'dark'; }
+          if (l === 'fr' || l === 'en') r.lang = l;
+        } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

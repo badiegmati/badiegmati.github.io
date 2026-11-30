@@ -23,7 +23,10 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // `motion` est utilisé via <motion.div> (JSX) ; les props déstructurées inutilisées sont tolérées
+      'no-unused-vars': ['error', { varsIgnorePattern: '^(motion|[A-Z_])', args: 'none' }],
+      // Les fichiers de données / helpers exportent des constantes à côté des composants
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])

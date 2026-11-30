@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════════════════════
+   MODE JOUR — surcouche professionnelle
+   Les couleurs de base viennent de tokens.css (variables).
+   Ce fichier ne contient que ce que les variables ne peuvent pas faire :
+   titres dégradés, orbes, ombres, transitions de thème.
+   Le mode NUIT n'est jamais modifié par ce fichier.
+═══════════════════════════════════════════════════════════ */
+
+:root[data-theme="light"] body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ── Titres à dégradé : teintes plus profondes pour rester lisibles sur fond clair ── */
+:root[data-theme="light"] .h-grad,
+:root[data-theme="light"] .ab-gt,
+:root[data-theme="light"] .sk-gt,
+:root[data-theme="light"] .pj-gt,
+:root[data-theme="light"] .ripple-gradient,
+:root[data-theme="light"] [style*="background-clip: text"],
+:root[data-theme="light"] [style*="-webkit-background-clip: text"] {
+  background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 45%, #db2777 100%) !important;
+}
+
+/* ── Tout texte à dégradé (clip: text) — toutes les variantes de sérialisation ── */
+:root[data-theme="light"] [style*="text-fill-color: transparent"] {
+  background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #db2777 100%) !important;
+}
+
+/* ── Orbes lumineuses : plus visibles en journée (teintes pastel) ── */
+:root[data-theme="light"] .orb { opacity: 0.16; }
+
+/* ── Transition de thème : révélation circulaire (View Transitions) ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Repli sans View Transitions : fondu court */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ── Titres dégradés posés via classes Tailwind (bg-clip-text + dégradé en ligne) ── */
+:root[data-theme="light"] .bg-clip-text[style*="linear-gradient"] {
+  background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #db2777 100%) !important;
+}
+
+/* ── Ombres noires (Tailwind) : plus douces sur fond clair ── */
+:root[data-theme="light"] [class*="shadow-black"] {
+  --tw-shadow-color: rgb(15 23 42 / 0.10) !important;
+}
