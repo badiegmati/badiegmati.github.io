@@ -2,23 +2,34 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Badie Gmati · Développeur Full-Stack & IA Embarquée</title>
-    <meta name="description" content="Portfolio de Badie Gmati (badiegmati) — Développeur Full-Stack & IA Embarquée à Nabeul, Tunisie. React, Next.js, Flutter, Python, Spring Boot, Raspberry Pi." />
+    <!-- SEO Primaire -->
+    <meta name="description" content="Portfolio de Badie Gmati — Développeur Full-Stack & IA Embarquée. Licence en Sciences de l'Informatique mention Très Bien. Spécialisé en React, Next.js, Flutter, Python, TensorFlow Lite et systèmes embarqués." />
+    <meta name="keywords" content="Badie Gmati, Portfolio, Développeur Logiciel, Full-Stack, IA Embarquée, React, Next.js, Flutter, Python, TensorFlow Lite, YOLOv8, Raspberry Pi, Node.js, Spring Boot, TypeScript, Tunisie" />
     <meta name="author" content="Badie Gmati" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
 
-    <!-- Google Search Console : coller ici la balise de vérification fournie par Google
-         <meta name="google-site-verification" content="XXXXXXXXXXXXXXXX" /> -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://badiegmati.github.io/Portfolio/" />
+    <meta property="og:title" content="Badie Gmati · Développeur Full-Stack & IA Embarquée" />
+    <meta property="og:description" content="Développeur Logiciel Full-Stack & Développeur IA Embarquée — React, Next.js, Flutter,Spring Boot, Python, YOLOv8, Raspberry Pi. Licence Sciences Informatique mention Très Bien 17/20." />
+    <meta property="og:image" content="https://badiegmati.github.io/Portfolio/og-image.png" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Badie Gmati Portfolio" />
 
-    <!-- La page « officielle » est le portfolio -->
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Badie Gmati · Développeur Full-Stack & IA Embarquée" />
+    <meta name="twitter:description" content="Développeur Full-Stack & IA Embarquée — React, Spring Boot, Python, Flutter, YOLOv8, TensorFlow Lite, Raspberry Pi." />
+    <meta name="twitter:image" content="https://badiegmati.github.io/Portfolio/og-image.png" />
+
     <link rel="canonical" href="https://badiegmati.github.io/Portfolio/" />
 
-    <!-- Redirection immédiate vers le portfolio -->
-    <meta http-equiv="refresh" content="0; url=https://badiegmati.github.io/Portfolio/" />
-    <script>window.location.replace('https://badiegmati.github.io/Portfolio/' + window.location.hash)</script>
-
+    <!-- Données structurées : aide Google à relier le nom « Badie Gmati » à ce site -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -26,22 +37,51 @@
         "name": "Badie Gmati",
         "alternateName": "badiegmati",
         "url": "https://badiegmati.github.io/Portfolio/",
+        "image": "https://badiegmati.github.io/Portfolio/og-image.png",
         "jobTitle": "Full-Stack & Embedded AI Developer",
+        "description": "Portfolio de Badie Gmati — Développeur Full-Stack & IA Embarquée (React, Next.js, Flutter, Python, Raspberry Pi).",
         "address": { "@type": "PostalAddress", "addressLocality": "Nabeul", "addressCountry": "TN" },
-        "sameAs": ["https://github.com/badiegmati", "https://www.linkedin.com/in/badie-gmati/"]
+        "sameAs": [
+          "https://github.com/badiegmati",
+          "https://www.linkedin.com/in/badie-gmati/"
+        ]
       }
     </script>
+
+    <title>Badie Gmati · Développeur Full-Stack & IA Embarquée</title>
+
     <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e2e8f0; font-family: system-ui, sans-serif; text-align: center; }
-      a { color: #60a5fa; }
+      /* Prevent flash of unstyled content */
+      body {
+        background-color: #111827;
+        color: white;
+      }
+      html[data-theme="light"] body {
+        background-color: #f1f5f9;
+        color: #0f172a;
+      }
     </style>
+    <script>
+      /* Applique thème + langue AVANT le premier rendu (évite tout flash) */
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          var l = localStorage.getItem('portfolio-lang');
+          var r = document.documentElement;
+          if (t === 'light' || t === 'dark') { r.dataset.theme = t; r.style.colorScheme = t; }
+          else { r.dataset.theme = 'dark'; }
+          if (l === 'fr' || l === 'en') r.lang = l;
+        } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+      })();
+    </script>
   </head>
   <body>
-    <main>
-      <h1>Badie Gmati</h1>
-      <p>Développeur Full-Stack &amp; IA Embarquée</p>
-      <p><a href="https://badiegmati.github.io/Portfolio/">Ouvrir le portfolio →</a></p>
+    <div id="root"></div>
+    <noscript>
+      <h1>Badie Gmati — Développeur Full-Stack &amp; IA Embarquée</h1>
+      <p>Portfolio de Badie Gmati (badiegmati) : projets React, Next.js, Flutter, Python, Spring Boot et IA embarquée sur Raspberry Pi.</p>
       <p><a href="https://github.com/badiegmati">GitHub</a> · <a href="https://www.linkedin.com/in/badie-gmati/">LinkedIn</a></p>
-    </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

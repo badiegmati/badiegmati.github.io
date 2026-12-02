@@ -213,4 +213,5 @@ Le site est alors disponible sur https://badiegmati.github.io/Portfolio/
 3. Mettre le lien du site dans : le champ *Website* du **profil GitHub**, le champ *About → Website* du **dépôt**, et **LinkedIn**.
 4. Fournis dans le projet : `<title>`, description, `canonical`, données structurées « Person » et `sitemap.xml`.
 #   P o r t f o l i o  
+ #   P o r t f o l i o  
  
