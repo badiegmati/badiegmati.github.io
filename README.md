@@ -189,3 +189,28 @@ l'enregistrer dans `src/i18n/index.js` et dans `LANGS` / `LangToggle`.
 * `public/pdf/CV_Badie_Gmati_final.pdf` est l'ancienne version, non utilisée par le site.
 * `public/og-image.png` : aperçu affiché quand le lien est partagé (LinkedIn, WhatsApp…).
 * Les textes de l'écran de chargement sont volontairement restés en anglais, comme dans l'original.
+
+## Mise en ligne (GitHub Pages)
+
+```bash
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/badiegmati/Portfolio.git
+git push -u origin main
+npm run deploy        # publie dist/ sur la branche gh-pages
+```
+
+Puis sur GitHub : **Settings → Pages → Source : Deploy from a branch → `gh-pages` / `(root)`**.
+Le site est alors disponible sur https://badiegmati.github.io/Portfolio/
+
+## Être trouvé sur Google
+
+1. **Google Search Console** → « Ajouter une propriété » → *Préfixe d'URL* → `https://badiegmati.github.io/Portfolio/`
+   (vérification par balise HTML : coller la balise `<meta name="google-site-verification" …>` dans `index.html`, puis `npm run deploy`).
+2. Dans Search Console : **Sitemaps** → ajouter `sitemap.xml`, puis **Inspection d'URL** → « Demander une indexation ».
+3. Mettre le lien du site dans : le champ *Website* du **profil GitHub**, le champ *About → Website* du **dépôt**, et **LinkedIn**.
+4. Fournis dans le projet : `<title>`, description, `canonical`, données structurées « Person » et `sitemap.xml`.
+#   P o r t f o l i o  
+ 
