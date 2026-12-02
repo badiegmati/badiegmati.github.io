@@ -14,7 +14,7 @@ export default function StatBadge({ value, label, gradient, gradientRaw, delay =
       initial={{ opacity: 0, y: 28, scale: 0.88, filter: 'blur(10px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       viewport={{ once: true }}
-      transition={{ delay, duration: 0.7, ease: EASE_BACK }}
+      transition={{ delay, duration: 0.7, ease: EASE_BACK, filter: { delay, duration: 0.7, ease: EASE_EXPO } }}
       whileHover={reduced ? {} : { y: -6, scale: 1.03 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

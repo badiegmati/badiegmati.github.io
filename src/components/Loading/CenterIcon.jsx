@@ -14,7 +14,7 @@ export default function CenterIcon({ step, cur, reduced }) {
           initial={{ scale:.35, opacity:0, rotate:-90, filter:'blur(10px)' }}
           animate={{ scale:1,   opacity:1, rotate:0,   filter:'blur(0px)'  }}
           exit={{   scale:1.7,  opacity:0, rotate:90,  filter:'blur(8px)'  }}
-          transition={{ type:'spring', stiffness:260, damping:20 }}
+          transition={{ type:'spring', stiffness:260, damping:20, filter:{ type:'tween', duration:0.45, ease:'easeOut' } }}
           className="relative"
         >
           {/* Outer glow */}

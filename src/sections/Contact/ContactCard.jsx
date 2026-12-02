@@ -17,7 +17,7 @@ export default function ContactCard({ info, reduced, index }) {
       ref={ref}
       initial={{ opacity: 0, y: 28, scale: 0.92, filter: 'blur(8px)' }}
       animate={inView ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' } : {}}
-      transition={{ delay: index * 0.1, duration: 0.7, ease: EASE_BACK }}
+      transition={{ delay: index * 0.1, duration: 0.7, ease: EASE_BACK, filter: { delay: index * 0.1, duration: 0.7, ease: EASE_EXPO } }}
     >
       <Tag
         {...extra}
