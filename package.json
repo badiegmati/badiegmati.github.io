@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
+    "deploy": "gh-pages -d dist -b main -r https://github.com/badiegmati/badiegmati.github.io.git --dotfiles -m \"deploy\"",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:redirect": "gh-pages -d legacy-redirect -m \"redirection /Portfolio/ vers la racine\""
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",

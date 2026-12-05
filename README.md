@@ -192,25 +192,32 @@ l'enregistrer dans `src/i18n/index.js` et dans `LANGS` / `LangToggle`.
 * `public/og-image.png` : aperçu affiché quand le lien est partagé (LinkedIn, WhatsApp…).
 * Les textes de l'écran de chargement sont volontairement restés en anglais, comme dans l'original.
 
-## Mise en ligne (GitHub Pages)
+## Mise en ligne (GitHub Pages — site à la racine)
+
+Le site est publié sur **https://badiegmati.github.io/** (dépôt `badiegmati.github.io`).
+Le code source reste dans le dépôt `Portfolio`.
 
 ```bash
-git init
+# 1) code source → dépôt Portfolio
 git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/badiegmati/Portfolio.git
-git push -u origin main
-npm run deploy        # publie dist/ sur la branche gh-pages
+git commit -m "mise à jour"
+git push
+
+# 2) site compilé → dépôt badiegmati.github.io (branche main)
+npm run deploy
+
+# 3) (une seule fois) l'ancienne adresse /Portfolio/ redirige vers la racine
+npm run deploy:redirect
 ```
 
-Puis sur GitHub : **Settings → Pages → Source : Deploy from a branch → `gh-pages` / `(root)`**.
-Le site est alors disponible sur https://badiegmati.github.io/Portfolio/
+Première fois : créer le dépôt **public** `badiegmati/badiegmati.github.io` (avec un README), puis
+**Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+Si `npm run deploy` affiche « couldn't find remote ref », lancer `npx gh-pages-clean` puis relancer.
 
 ## Être trouvé sur Google
 
-1. **Google Search Console** → « Ajouter une propriété » → *Préfixe d'URL* → `https://badiegmati.github.io/Portfolio/`
-   (vérification par balise HTML : coller la balise `<meta name="google-site-verification" …>` dans `index.html`, puis `npm run deploy`).
-2. Dans Search Console : **Sitemaps** → ajouter `sitemap.xml`, puis **Inspection d'URL** → « Demander une indexation ».
-3. Mettre le lien du site dans : le champ *Website* du **profil GitHub**, le champ *About → Website* du **dépôt**, et **LinkedIn**.
-4. Fournis dans le projet : `<title>`, description, `canonical`, données structurées « Person » et `sitemap.xml`.
+1. **Search Console** → propriété *Préfixe d'URL* `https://badiegmati.github.io/`
+   (vérification par le fichier `public/google…html`, déjà inclus).
+2. **Sitemaps** → `sitemap.xml`, puis **Inspection d'URL** → « Demander une indexation ».
+3. Le **nom** (« Badie Gmati ») et le **logo** affichés dans Google sont lus sur la page d'accueil du domaine :
+   `index.html` contient les icônes et les données structurées nécessaires.
