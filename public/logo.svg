@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Badie Gmati — logo BG">
+  <title>Badie Gmati</title>
+  <defs>
+    <linearGradient id="bg" x1="64" y1="40" x2="448" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <g transform="translate(-6 0)" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <!-- B -->
+    <path d="M100 166 V346"/>
+    <path d="M100 166 H135 A38 38 0 0 1 135 242 H100"/>
+    <path d="M100 242 H135 A52 52 0 0 1 135 346 H100"/>
+    <!-- G -->
+    <path d="M413.7 204.4 A90 90 0 1 0 430 256 H345"/>
+  </g>
+  <!-- nœud réseau (clin d'œil à l'IA embarquée / aux microservices) -->
+  <g transform="translate(-6 0)">
+    <circle cx="413.7" cy="204.4" r="16" fill="#22d3ee"/>
+    <circle cx="413.7" cy="204.4" r="6.5" fill="#ffffff"/>
+  </g>
+</svg>

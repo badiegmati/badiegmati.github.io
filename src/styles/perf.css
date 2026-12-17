@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════════════
+   PERFORMANCE — aucun changement visuel perceptible
+═══════════════════════════════════════════════════════════ */
+
+/* 1. Sections hors écran : toutes les animations CSS sont suspendues
+      (data-offscreen est posé par hooks/useOffscreenPause.js) */
+[data-offscreen="true"],
+[data-offscreen="true"] *,
+[data-offscreen="true"] *::before,
+[data-offscreen="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* 2. backdrop-filter : les cartes sont opaques à 90–99 %, le flou n'est donc pas
+      visible, mais il est recalculé à chaque image au-dessus du canvas animé. */
+main [style*="backdrop-filter"],
+main [class*="backdrop-blur"],
+footer [style*="backdrop-filter"],
+footer [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 3. Défilement fluide pour les liens d'ancre */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* 4. Petits écrans : les grands flous décoratifs (orbes, halos) sont les effets les plus coûteux
+      à rastériser. Rayon réduit : même ambiance, ~3× moins de calcul. Desktop inchangé. */
+@media (max-width: 767px) {
+  [style*="blur(88px)"],
+  [style*="blur(80px)"],
+  [style*="blur(90px)"] {
+    filter: blur(34px) !important;
+  }
+}
