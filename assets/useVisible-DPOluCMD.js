@@ -1,1 +1,0 @@
-import{r as s}from"./motion-C_qUCoyh.js";function w(e,t="200px"){const[i,o]=s.useState(!0);return s.useEffect(()=>{const r=e.current;if(!r||!("IntersectionObserver"in window))return;const n=new IntersectionObserver(([c])=>o(c.isIntersecting),{rootMargin:t});return n.observe(r),()=>n.disconnect()},[e,t]),i}export{w as u};
