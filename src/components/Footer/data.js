@@ -1,4 +1,4 @@
-import { Code, Coffee, Cpu, Github, Globe, Linkedin, Mail } from 'lucide-react'
+import { Code, Cpu, Github, Globe, Layers, Linkedin, Mail } from 'lucide-react'
 
 export const SOCIAL = [
   {
@@ -31,10 +31,10 @@ export const NAV_LINKS = [
 
 export const STATS = [
   {
-    icon: Code,   value: '43+',     label: 'Technologies',
+    icon: Code,   value: '46+',     label: 'Technologies',
     color: 'text-blue-400',
     grad: 'from-blue-400 to-cyan-400',
-    gradRaw: '#60a5fa,#22d3ee',
+    gradientRaw: "#60a5fa, #22d3ee, #3b82f6",
   },
   {
     icon: Globe,  value: '10+',      label: 'Projets',
@@ -49,9 +49,9 @@ export const STATS = [
     gradRaw: '#a78bfa,#818cf8',
   },
   {
-    icon: Coffee, value: '∞',       label: 'Cafés',
-    color: 'text-amber-400',
-    grad: 'from-amber-400 to-orange-400',
-    gradRaw: '#fbbf24,#fb923c',
+    icon: Layers, value: 'Full-Stack', label: 'Expertise',
+    color: 'text-emerald-400',
+    grad: 'from-emerald-400 to-cyan-400',
+    gradRaw: '#34d399,#22d3ee',
   },
 ];

@@ -1,5 +1,5 @@
 import { Brain, Code, Cpu, Database, Layers, Server, Settings, Smartphone } from 'lucide-react'
-import { SiCss3, SiDart, SiDocker, SiExpress, SiFastapi, SiFirebase, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNextdotjs, SiNumpy, SiOracle, SiPhp, SiReact, SiSpringboot, SiSqlite, SiSupabase, SiTailwindcss, SiTypescript, SiVuedotjs } from 'react-icons/si'
+import { SiCss3, SiDart, SiDocker, SiExpress, SiFastapi, SiFirebase, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNextdotjs, SiNumpy, SiOracle, SiPhp, SiReact, SiRender, SiScikitlearn, SiSpringboot, SiSqlite, SiSupabase, SiTailwindcss, SiTypescript, SiVercel, SiVuedotjs } from 'react-icons/si'
 import { FaGitAlt, FaGithub, FaNodeJs, FaReact, FaTools } from 'react-icons/fa'
 import { BiLogoPostgresql } from 'react-icons/bi'
 import { TbApi } from 'react-icons/tb'
@@ -74,15 +74,15 @@ export const CATEGORIES = [
   },
   {
     id: "ai", title: "Intelligence Artificielle & ML",
-    icon: Brain, color: "text-violet-300",
+    icon: Brain, color: "text-violet-400",
     accentGradient: "from-violet-500 via-purple-400 to-fuchsia-500",
-    isAI: true, badge: "PFE",
     skills: [
-      { icon: PythonIcon,  label: "Python",    color: "text-blue-400"   },
       { icon: YOLOWrap,    label: "YOLOv8",   color: "text-orange-400" },
       { icon: OpenCVWrap,  label: "OpenCV",   color: "text-green-400"  },
       { icon: TFLiteWrap,  label: "TFLite",   color: "text-amber-400"  },
       { icon: SiNumpy,     label: "NumPy",    color: "text-blue-400"   },
+      { icon: SiScikitlearn, label: "scikit-learn", color: "text-orange-400" },
+      { icon: Brain,      label: "XGBoost",  color: "text-emerald-400" },
       { icon: MediaWrap,   label: "MediaPipe",color: "text-teal-400"   },
     ],
   },
@@ -108,6 +108,8 @@ export const CATEGORIES = [
       { icon: FaGitAlt,  label: "Git",       color: "text-orange-500" },
       { icon: FaGithub,  label: "GitHub",    color: "text-gray-300"   },
       { icon: SiDocker,  label: "Docker",    color: "text-blue-400"   },
+      { icon: SiVercel,  label: "Vercel",    color: "text-white"      },
+      { icon: SiRender,  label: "Render",    color: "text-violet-400" },
       { icon: LinuxIcon, label: "Linux",     color: "text-yellow-400" },
       { icon: VscodeIcon,label: "VS Code",   color: "text-blue-400"   },
       { icon: AgileWrap, label: "Agile",     color: "text-purple-400" },
