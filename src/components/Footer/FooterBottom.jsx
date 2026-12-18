@@ -23,7 +23,7 @@ export default function FooterBottom() {
               >
                 <span>© {year} Badie Gmati. {t('Tous droits réservés.')}</span>
                 <span className="hidden md:block">
-                  {t('ISIGK · Licence Informatique · Mention Très Bien 17/20')}
+                  {t('ISIGK · Licence Informatique')}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <Zap size={11} className="text-yellow-500" />

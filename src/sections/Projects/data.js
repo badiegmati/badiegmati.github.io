@@ -10,6 +10,12 @@ import adasLogin from '../../assets/projects/adas-lite/login.webp'
 import adasMobile from '../../assets/projects/adas-lite/mobile-gestionnaire.webp'
 import cryptoDashboard from '../../assets/projects/crypto/dashboard.webp'
 import cryptoHome from '../../assets/projects/crypto/home.webp'
+import marketLensOverview from '../../assets/projects/marketlens/overview.png'
+import marketLensExplorer from '../../assets/projects/marketlens/market-explorer.png'
+import marketLensTechnical from '../../assets/projects/marketlens/technical-analysis.png'
+import marketLensForecast from '../../assets/projects/marketlens/ai-forecasting.png'
+import marketLensAgents from '../../assets/projects/marketlens/multi-agent-center.png'
+import marketLensNews from '../../assets/projects/marketlens/news-sentiment.png'
 import dashboardAdministrateur from '../../assets/projects/pfe/dashboard-admin.webp'
 import dashboardConducteur from '../../assets/projects/pfe/dashboard-driver.webp'
 import dashboardGestionnaire from '../../assets/projects/pfe/dashboard-manager.webp'
@@ -62,6 +68,42 @@ export const PROJECTS = [
       ],
       metrics: [['91,6 %', 'Détection (190 scénarios)'], ['≤130 ms', 'Latence embarquée'], ['52/52', 'Endpoints API validés'], ['74/74', 'Événements test C10']],
       note: "Projet de Fin d'Études (2025–2026), ISIGK. Encadrement académique : M. Abdelbasset Trad. Encadrement professionnel : M. Wassim Smati (Alpha Technology).",
+      links: [],
+    },
+  },
+  {
+    id: 10, kind: 'marketlens', highlight: true, featured: true, icon: TrendingUp,
+    title: 'MarketLens — Agrégateur d’Évidence Multi-Agents',
+    description: 'Plateforme d’analyse financière qui agrège les signaux du marché, techniques, actualités, Reddit, macroéconomie, modèles ML et marchés prédictifs pour produire un verdict explicable UP, DOWN ou UNCLEAR.',
+    tech: ['Python', 'FastAPI', 'Next.js 14', 'React', 'TypeScript', 'SQLAlchemy', 'SQLite', 'PostgreSQL', 'Zod', 'React Query', 'WebSocket', 'scikit-learn', 'XGBoost', 'LightGBM', 'Docker'],
+    features: ['Agents analytiques asynchrones avec timeout et concurrence limitée', 'Verdict agrégé, pondération normalisée et preuves explicables', 'Prévisions chronologiques avec validation walk-forward', 'Interface Next.js temps réel avec REST, WebSocket et graphiques'],
+    chips: [[Brain, 'Agrégation multi-agents', '#6366f1'], [Activity, 'ML chronologique', '#06b6d4'], [Database, 'SQLite / PostgreSQL', '#10b981'], [Shield, 'Mode démo explicite', '#f59e0b']],
+    gradient: 'from-blue-600 via-indigo-500 to-violet-600', color: '#6366f1', ribbon: 'IA · Data', status: 'Projet personnel · Démo',
+    code: 'https://github.com/badiegmati/MarketLens',
+    previews: [[marketLensOverview, 'Vue d’ensemble du verdict'], [marketLensExplorer, 'Exploration du marché'], [marketLensAgents, 'Centre multi-agents'], [marketLensNews, 'Actualités et sentiment']],
+    modal: {
+      sub: 'Next.js 14 · FastAPI · SQLAlchemy · SQLite/PostgreSQL · ML walk-forward',
+      intro: 'MarketLens est un agrégateur d’évidence, pas un oracle de prix. Le système consulte plusieurs sources indépendantes, exclut les données indisponibles, normalise les poids des signaux disponibles et conserve les raisons ainsi que les échecs pour expliquer chaque verdict.',
+      title1: 'Architecture globale',
+      screenshots: [
+        [marketLensOverview, 'Vue d’ensemble — verdict agrégé', 'commun'],
+        [marketLensExplorer, 'Market Explorer — chandeliers OHLCV', 'commun'],
+        [marketLensTechnical, 'Technical Analysis — RSI, MACD et Bollinger', 'commun'],
+        [marketLensForecast, 'AI Forecasting — historique et prédiction', 'commun'],
+        [marketLensAgents, 'Multi-Agent Center — opinions et poids', 'commun'],
+        [marketLensNews, 'News & Sentiment — sources et distribution', 'commun'],
+      ],
+      blocks: [
+        ['Frontend Next.js', Globe, '#6366f1', 'Next.js 14 App Router · React Query/TanStack · Zod · WebSocket reconnecté · graphiques interactifs'],
+        ['API FastAPI', Server, '#06b6d4', 'Routes REST typées · SQLAlchemy async · CORS · middleware de corrélation · gestion centralisée des erreurs'],
+        ['Orchestrateur', Activity, '#8b5cf6', 'Exécution asynchrone asyncio.gather, timeout wait_for et Semaphore pour limiter la concurrence'],
+        ['Agents de données', Brain, '#10b981', 'Market, Technical, News, Reddit, Macro, MLPrediction et Kalshi optionnel'],
+        ['Stockage persistant', Database, '#3b82f6', 'OHLCV, nouvelles, analyses, signaux, prévisions, entraînements et modèles dans SQLite ou PostgreSQL'],
+        ['Moteur ML', Target, '#f59e0b', 'Features sans fuite · splits walk-forward · intervalle conformel · baseline hors échantillon · registre immuable'],
+      ],
+      metrics: [['7', 'Agents analysés'], ['UP / DOWN', 'Verdicts directionnels'], ['Walk-forward', 'Validation chronologique'], ['DEMO', 'Mode simulé explicite']],
+      steps: ['git clone https://github.com/badiegmati/MarketLens.git', 'cd MarketLens', 'docker compose up --build'],
+      note: 'Les données live dépendent des fournisseurs externes. Le mode démo est entièrement simulé et chaque résultat simulé est marqué DEMO dans l’interface, l’API et le CLI. Ce projet est destiné à la recherche et à l’éducation, pas à du conseil financier.',
       links: [],
     },
   },

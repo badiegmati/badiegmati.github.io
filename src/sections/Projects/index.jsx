@@ -21,13 +21,7 @@ export default function Projects() {
 
   const visible = filter === 'tous' ? PROJECTS : PROJECTS.filter((p) => p.featured)
   const tabs = [{ k: 'phares', l: `${t('Projets phares')} (${PROJECTS.filter((p) => p.featured).length})` }, { k: 'tous', l: `${t('Tous')} (${PROJECTS.length})` }]
-  const stats = [
-    { v: `${PROJECTS.length}+`, l: t('Projets réalisés'), g: 'from-blue-400 to-cyan-400' },
-    { v: '10+', l: t('Technologies maîtrisées'), g: 'from-purple-400 to-pink-400' },
-    { v: t('Full-Stack · IA'), l: t('Spécialités'), g: 'from-violet-400 to-indigo-400' },
-    { v: '17/20', l: t('Mention Très Bien'), g: 'from-amber-400 to-orange-400' },
-  ]
-  const star = (cls) => <Star size={13} className={`flex-shrink-0 text-blue-400/50 ${reduced ? '' : cls}`} />
+ const star = (cls) => <Star size={13} className={`flex-shrink-0 text-blue-400/50 ${reduced ? '' : cls}`} />
 
   return (
     <>
@@ -73,9 +67,7 @@ export default function Projects() {
             {visible.map((p) => <ProjectCard key={p.id} project={p} reduced={reduced} onOpen={setOpen} />)}
           </div>
 
-          <div className="mt-20 border-t border-white/[0.05] pt-12">
-            <div className="grid grid-cols-2 gap-5 md:grid-cols-4">{stats.map((s, i) => <StatCard key={s.l} s={s} i={i} reduced={reduced} />)}</div>
-          </div>
+          
 
           <div className="mx-auto mt-16 flex max-w-[130px] items-center gap-3">
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-indigo-500/25 to-transparent" />{star('pj-spin-r')}<div className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/25 to-transparent" />

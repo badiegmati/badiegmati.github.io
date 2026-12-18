@@ -110,10 +110,6 @@ export default function Hero() {
                   <span style={{ color: ink('#a78bfa'), fontWeight: 600 }}>
                     {t('Génie Logiciel Sciences Informatiques')}
                   </span>{' '}
-                  {t('avec mention')}{' '}
-                  <span style={{ color: ink('#fbbf24'), fontWeight: 700 }}>
-                    {t('Très Bien (17/20)')}
-                  </span>.
                   {' '}{t('Spécialisé en Full-Stack et en intelligence artificielle.')}
                 </motion.p>
 
